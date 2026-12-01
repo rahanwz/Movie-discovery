@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  font-family:
+    "Grotesk", "Peyda-Medium", "Peyda-Bold", "Peyda-extralight", sans-serif;
+  --color-background: #111111;
+  --main-color-text: #f1eee7;
+  --green-color: #c9f31d;
+  --carts-color: #252525;
+  --text-color: #929292;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@font-face {
+  font-family: "Grotesk";
+  src: url("fonts/Grotesk/SpaceGrotesk-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peyda-Bold";
+  src: url("fonts/پیدا/Peyda-Bold_2_11zon.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peyda-Medium";
+  src: url("fonts/پیدا/Peyda-Medium_6_11zon.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda-extralight";
+  src: url("fonts/پیدا/peyda-extralight_4_11zon.woff2") format("woff2");
+  font-weight: 200;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+}
+
+nav {
+  color: var(--main-color-text);
+}
+
+.border-color {
+  background: rgba(37, 37, 37, 0.135);
+  border: 1px solid var(--green-color);
+  box-shadow:
+    0 2px 20px var(--green-color),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" 
+     xmlns:xlink="http://www.w3.org/1999/xlink" 
+     width="32" 
+     height="32" 
+     viewBox="0 0 32 32">
+    <image xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAABmElEQVR4nO2WMSwEURCGP5KLIMI1EhFCotJQHCEhoqIUV9GphE5BheivUCiITkKjU4iSgkQUWgpbEblGnIJC3JGXzCWby+3N7Lk9ivuSSTa7b/753+578xZq1PjnNAMJYAFIASfABXALeMCLhCf3zmVMSnISohGaURHMAt+/jKxojViL1wEPFShcGJ5oqwxHUDwf7pOobEZoYN1i4EwR+QTWgClZbM8hDJxaDDwpIocF4xuARSBtMPCoFW8EcorIakBuG3Bk2BHOcCCdhlkklUnsK/kdpZL7DAYmFAOTSr6rEUi3wYBbfEHUAwdKflcpA3GDgeWA3HZpw1p+q/IGeVME3ELz43r9ipwJWvFXDNwoIl/AFjAL7BoL5+PaYmAnhGDY2LYYSEZoYMZioAl4j6D4R5h/g42/Ooj8DMqW2wOuDLvDHxngUhbpEjBAhWgBeoAhYFp6e06aU0KeuTFVIyczrgrjwBzQD8SKGIjJMzdmLAoDmYLv7D//0+V0vLDMA8fAvXTDYh3yTsa4txA5caBXwl3XoBx+ADaFiy18piZEAAAAAElFTkSuQmCC" 
+           width="32" 
+           height="32"/>
+</svg>
