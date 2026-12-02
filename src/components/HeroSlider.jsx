@@ -1,8 +1,8 @@
 import { sliderItems } from "../data/slides";
-import { versionsLabels } from "../data/labels";
 import { Header } from "./Header";
 import { useRef, useState } from "react";
 import { SlideInfo } from "./SlideInfo";
+import { SlideCard } from "./SlideCard";
 const SLIDE_CONFIG = {
   center: {
     scale: "scale-100",
@@ -70,9 +70,13 @@ const HeroSlider = () => {
           (prev) => (prev - 1 + sliderItems.length) % sliderItems.length,
         );
       }
-      touchRef.current = null;
     }
+    touchRef.current = null;
   };
+  function handleCancel() {
+    touchRef.current = null;
+  }
+
   const activeItem = sliderItems[activeIndex];
 
   return (
@@ -83,63 +87,27 @@ const HeroSlider = () => {
           <div
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
+            onTouchCancel={handleCancel}
             className="relative h-[50dvh] touch-pan-y shrink-0 aspect-3.5/5"
           >
-            <div className="absolute top-3 right-3 z-90 rounded-full text-xs px-2 py-0.5 bg-(--green-color) text-(--carts-color) pointer-events-none">
-              {activeItem.versions
-                .slice(0, 2)
-                .map((item) => {
-                  return versionsLabels[item] ? versionsLabels[item] : item;
-                })
-                .join(" - ")}
-            </div>
-            <div className="absolute bottom-3 right-3 z-90 rounded-full text-xs px-2 pt-1 bg-(--green-color) text-(--carts-color) pointer-events-none">
-              {activeItem.imdb}
-            </div>
-            {sliderItems.map((item, index) => {
+            {sliderItems.map((filmItem, index) => {
               const position =
                 (index - activeIndex + sliderItems.length) % sliderItems.length;
 
               const currentConfig = getStyle(position);
               return (
-                <img
-                  src={item.poster}
-                  alt={item.translatedTitle}
-                  width={240}
-                  height={320}
-                  key={item.id}
-                  className={`${currentConfig.scale} ${currentConfig.zIndex} ${currentConfig.translate} ${currentConfig.visibility} object-cover w-full h-full rounded-2xl shadow-2xl absolute transition-all duration-500 ease-in-out motion-reduce:transition-none`}
+                <SlideCard
+                  item={filmItem}
+                  key={filmItem.id}
+                  position={position}
+                  currentConfig={currentConfig}
                   onClick={() => setActiveIndex(index)}
-                  loading={position === 0 ? "eager" : "lazy"}
-                  fetchPriority={position === 0 ? "high" : "auto"}
                 />
               );
             })}
           </div>
+
           <SlideInfo activeItem={activeItem} />
-          {/* <div className="text-center flex flex-col gap-1 mt-2">
-            <div>
-              <h1 className="text-(--main-color-text) text-[clamp(1.5rem,4.2dvh,2rem)] font-bold">
-                {activeItem.translatedTitle}
-              </h1>
-            </div>
-            <div>
-              <span className="font-light text-(--green-color) text-[clamp(1rem,3dvh,1.5rem)]">
-                {activeItem.title}
-              </span>
-            </div>
-            <div className="text-(--green-color) text-[clamp(.625rem,1.7dvh,.825rem)] font-extralight">
-              <span className="">
-                ژانر :{" "}
-                {activeItem.genres
-                  .slice(0, 2)
-                  .map((item) => {
-                    return genresLabels[item] ? genresLabels[item] : item;
-                  })
-                  .join(" / ")}
-              </span>
-            </div>
-          </div> */}
         </div>
       </div>
     </>
